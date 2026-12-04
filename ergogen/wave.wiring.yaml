@@ -23,7 +23,7 @@ left:
   notches:
     matrix_pinky_bottom: {side: 1, y: -0.5}
     matrix_pinky_home: {side: -1, y: -1.5}
-    matrix_pinky_top: {side: -1, y: -2}
+    matrix_pinky_top: {side: -1, y: -4.25}
     matrix_ring_bottom: {side: -1, y: -1.5}
     matrix_ring_home: {side: -1, y: -1.5}
     matrix_ring_top: {side: -1, y: -1.5}
@@ -158,7 +158,7 @@ left:
          [6.25, 42.975],
          [-9.747, 42.975],
          [-13.497, 34.743, 0.75],
-         [-13.187, 32.683]]
+         [-12.874, 30.455]]
       - [[15.92, 58.265],
          [16, 62.453]]
     row 2:

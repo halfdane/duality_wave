@@ -19,12 +19,12 @@ class PrintProfile:
     # everything that is not listed below (xiao pocket, usb, power switch, pin, positions)
     clearance: float = 0.02
     # plate perimeter against the keywell cavity wall
-    plate_clearance: float = 0.02
+    plate_clearance: float = 0.05
     # switch cutouts in the keyplate
     switch_clearance: float = 0.01
     # XIAO pocket in the keyplate
     xiao_clearance: float = 0.02
-    magnet_clearance: float = 0.02
+    magnet_clearance: float = 0.10
     # material between a magnet and the top face of the keywell: two layers, which the keywell prints on the bed
     magnet_skin: float = 0.4
     # the spacer disc under the magnets is this much shorter than the pocket it fills, so the keyplate always seats
