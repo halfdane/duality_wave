@@ -46,6 +46,8 @@ class PrintProfile:
     engraving_lines: int = 1
     # pitch of the pixels of the emblems. It rounds up to a whole number of layers, so the rows end on layer boundaries
     engraving_pitch: float = 1.2
+    # the pixels of the invader in the wall are this much smaller than the pitch. 0 makes them touch, so no thin ridge is left
+    engraving_gap: float = 0.0
     # roof of every engraved pocket slopes at 45 degrees, so the pocket needs no bridge and no support
     engraving_roof_slope: bool = True
 
@@ -84,11 +86,6 @@ class PrintProfile:
     @property
     def emblem_depth(self) -> float:
         return self.emblem_layers * self.layer_height
-
-    @property
-    def engraving_gap(self) -> float:
-        """The pixels of an emblem are one line apart. A narrower ridge does not print."""
-        return self.line_width
 
     def snap_up(self, height: float) -> float:
         """Round a height up to a whole number of layers."""

@@ -34,7 +34,7 @@ LABEL_SIZE = 1.8
 
 def gap_sweep(profile: PrintProfile) -> tuple[float, ...]:
     """No gap, half a line and one line."""
-    return (0.0, profile.line_width / 2, profile.engraving_gap)
+    return (0.0, profile.line_width / 2, profile.line_width)
 
 
 def wall_engraving_coupon(

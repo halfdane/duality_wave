@@ -13,10 +13,10 @@ PATTERN = [
 
 
 class SpaceInvader:
-    """The invader as separate square pixels, centered on the origin.
+    """The invader as square pixels, centered on the origin.
 
-    pitch is the distance between the centers of two pixels. Each pixel is gap smaller than the pitch,
-    so neighbours do not touch, not even at a corner.
+    pitch is the distance between the centers of two pixels. Each pixel is gap smaller than the pitch.
+    With a gap of 0 the pixels touch and merge.
     """
 
     rows = len(PATTERN)

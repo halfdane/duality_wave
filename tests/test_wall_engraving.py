@@ -8,10 +8,8 @@ from duality_wave.builders.side import Side
 from duality_wave.builders.thumb_cut import ThumbCutSpec
 from duality_wave.builders.wall_engraving import (
     emblem_height, emblem_z, engrave_emblem, find_wall_spot)
-from duality_wave.models.space_invader import PATTERN, SpaceInvader
+from duality_wave.models.space_invader import SpaceInvader
 from tests.builds import make_context
-
-PIXELS = sum(map(sum, PATTERN))
 
 
 @pytest.fixture(scope="module")
@@ -86,14 +84,6 @@ def test_the_pocket_is_in_the_wall_and_as_deep_as_asked(ctx, blank, spot, name):
     assert z0 == pytest.approx(-profile.engraving_depth, abs=1e-6)
     half = emblem_height(profile) / 2
     assert y0 >= -half - 1e-6 and y1 <= half + 1e-6
-
-
-def test_the_pixels_are_one_line_apart(ctx):  # R-34
-    profile = ctx.dims.print_profile
-    pitch = profile.snap_up(profile.engraving_pitch)
-    pixels = SpaceInvader(pitch, profile.engraving_gap).sketch.faces()
-    assert len(pixels) == PIXELS
-    assert all(face.area == pytest.approx((pitch - profile.line_width) ** 2) for face in pixels)
 
 
 def test_the_wall_behind_a_pocket_keeps_the_minimum_wall(ctx, blank, spot):  # R-34
