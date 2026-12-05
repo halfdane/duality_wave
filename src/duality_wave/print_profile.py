@@ -23,13 +23,13 @@ class PrintProfile:
     # switch cutouts in the keyplate
     switch_clearance: float = 0.01
     # XIAO pocket in the keyplate
-    xiao_clearance: float = 0.02
+    xiao_clearance: float = 0.05
     magnet_clearance: float = 0.10
     # material between a magnet and the top face of the keywell: two layers, which the keywell prints on the bed
     magnet_skin: float = 0.4
     # the spacer disc under the magnets is this much shorter than the pocket it fills, so the keyplate always seats
     magnet_spacer_gap: float = 0.2
-    battery_clearance: float = 0.02
+    battery_clearance: float = 0.15
     bumper_clearance: float = 0.1
     # holes in the bottom plate: around a switch post, around the screw shaft, around the screw head
     post_clearance: float = 0.2
