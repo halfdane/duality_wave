@@ -52,7 +52,7 @@ class Side:
             mirror_plane=None,
             switch_locations=[Location(key.p, (0, 0, key.r)) for key in ctx.keys.keys],
             xiao_plane=Plane(ctx.dims.xiao_position, x_dir=rotated.x_dir, z_dir=rotated.z_dir),
-            emblem="symbol",
+            emblem="invader",
             emblem_spot=find_wall_spot(ctx.outline.sketch),
         )
 
@@ -120,7 +120,7 @@ def finish_side(ctx: CaseContext, side: Side, blanks: Blanks, fixtures: Fixtures
             bottom_blank = cut_bottom(ctx, bottom_blank, plan, wiring.diode)
         except Exception as e:
             print(f"Error while cutting keyplate or bottom for side {side.name}: {e}")
-    
+
     keyplate = xiao.add_large_usb_cutouts(side.mirrored(keyplate_blank), dims.clearance)
     viewer.push(keyplate, name=f"keyplate_{side.name}")
 
