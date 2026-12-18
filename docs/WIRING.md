@@ -88,6 +88,11 @@ The message gives the half, the net, the trench and the vertex.
 6. Lead all wires along the channel to the XIAO pocket.
 7. Solder each wire to the pad of the XIAO.
 
+Step 7 can come first.
+Cut each wire to its length from `task wire-lengths` and solder it to its pad on the back of the XIAO.
+Then push the XIAO into its pocket, pull each wire taut through the channel and the trenches to the first terminal of its net, and solder it there.
+Continue the wire to the other terminals of the net and cut off what is left.
+
 The thumb keys form the last row (row 4).
 Some diodes have a bare anode lead that crosses the cutout. Put a sleeve on these leads.
 The editor (list Sleeves) shows which diodes these are.
@@ -103,8 +108,40 @@ Keep them apart with a drop of glue or tape.
 
 Column 1 is the column with the highest X in the left half.
 Row 1 is the top row.
-You choose the pad for each wire.
 Set the pins in the ZMK overlay to match (col2row: the diodes point from the column to the row).
+
+## Pads
+
+Both halves use the same pad for the same net.
+The ZMK overlay is the same for both halves, except for the column offset of the right half.
+
+| Net | Pad |
+| --- | --- |
+| row 1 | D7 |
+| row 2 | D8 |
+| row 3 | D9 |
+| row 4 | D10 |
+| col 1 | D0 |
+| col 2 | D1 |
+| col 3 | D4 |
+| col 4 | D5 |
+| col 5 | D6 |
+
+D2 and D3 stay free.
+The battery pads lie level with them, and in the right half the wires to these pads would run across the battery pads.
+
+The XIAO sits with the same orientation in both halves.
+The channel faces the D0 to D6 edge in the left half and the D7 to D10 edge in the right half.
+The wires for the other edge cross the back of the XIAO.
+Solder every wire to the pad on the back face.
+Label each wire at the XIAO end with its net.
+
+## Wire lengths
+
+`task wire-lengths` prints how long to cut each wire.
+The length is an upper bound: the drop from the pad to the channel, the run through the channel, every trench of the net and a margin.
+It is the longer one of the two halves, so a wired XIAO fits either half.
+The XIAO gets its side when you flash it.
 
 ## Power switch
 
@@ -119,13 +156,20 @@ The plan assumes this mapping:
 
 | Wire | Pin of the switch | Pad of the XIAO |
 | --- | --- | --- |
-| power 1 | the pin with the lowest Y in the top row of pins | D3 (BAT+) |
-| power 2 | the next pin in the top row | D2 |
+| power 1 | the pin with the lowest Y in the top row of pins | BAT+, the battery pad on the back of the XIAO level with D3 |
+| power 2 | the next pin in the top row | BAT-, the battery pad on the back of the XIAO level with D2 |
 
+The two battery pads lie on the back of the board, between D2 and D3, a few mm inboard of the edge pads.
+The trenches end at the window, level with these pads.
+The XIAO has the same orientation in both halves, so in the right half the trenches end on the other side of the window, about 12 mm farther from the battery pads.
 Check this against your switch before you solder.
 
 ## Open points
 
 - The model does not cut the drop from the channel to a pad. Do this by hand.
+- The channel lies about 1.2 mm below the back face of the XIAO, and the pocket wall is 0.05 mm from the board.
+  A wire cannot climb from the channel to the back face without a slot beside the board edge.
+  The ledge over the back face has no groove for a wire either.
+  Check both on the first print. Cut them by hand, or change the CAD and reprint the keyplates.
 - A trench reaches about 0.2 mm into the XIAO pocket and into the XIAO window.
 - The diode size is an assumption. Measure your diodes. Change `Diode` in `models/diode.py`, then move the notches in the wiring file until the editor shows no problem.

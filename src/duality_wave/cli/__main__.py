@@ -5,12 +5,14 @@
   export-coupon  write the STL of every coupon plate to build/coupons
   render         write the meshes and render the README images
   z-chain        draw the Z chain of one key as an SVG
+  wire-lengths   print how long to cut the wire of each net
 """
 import sys
 
-from duality_wave.cli import export_case, export_coupon, render, view, z_chain
+from duality_wave.cli import export_case, export_coupon, render, view, wire_lengths, z_chain
 
-COMMANDS = {"view": view.main, "export-case": export_case.main, "export-coupon": export_coupon.main, "render": render.main, "z-chain": z_chain.main}
+COMMANDS = {"view": view.main, "export-case": export_case.main, "export-coupon": export_coupon.main, "render": render.main, "z-chain": z_chain.main,
+            "wire-lengths": wire_lengths.main}
 
 
 def main(argv: list[str] | None = None) -> None:

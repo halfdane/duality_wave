@@ -122,3 +122,12 @@ tasks:
       Add a path after `--` to write the SVG somewhere else.
     cmds:
       - python -m duality_wave.cli z-chain {{.CLI_ARGS}}
+
+  wire-lengths:
+    desc: Print how long to cut the wire of each net.
+    summary: |
+      Reads ergogen/wave.wiring.yaml (duality_wave.cli wire-lengths). The cut length is the longer one of the two halves.
+      A wire is soldered to the XIAO first and pulled through the channel and the trenches afterwards.
+      The length is an upper bound: drop to the channel, run through the channel, every trench of the net and a margin.
+    cmds:
+      - python -m duality_wave.cli wire-lengths
