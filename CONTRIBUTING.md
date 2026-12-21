@@ -74,6 +74,8 @@ Tag the commit that you exported from.
 Write the printer, the material, the fit values and the STL hashes in the tag message.
 Write what you learned from the print in the tag message of the next print, or in the commit that changes the values.
 Push the tag with `git push origin print/<name>-<n>`.
+Keep the slicer projects (3mf) of a print in `prints/<name>-<n>/`, because the slicer settings do not follow from the code.
+Check them for personal data before you commit them.
 Look up the values of a print with `git show print/<name>-<n>` and `git show print/<name>-<n>:src/duality_wave/models/print_profile.py`.
 The tag message holds the STL hashes that identify them.
 

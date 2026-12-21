@@ -5,6 +5,7 @@
 /*.stl
 /*.step
 *.3mf
+!/prints/**/*.3mf
 __pycache__
 # Render meshes
 /build/
