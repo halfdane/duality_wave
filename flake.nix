@@ -22,7 +22,6 @@
           libx11
           libxext
           libxrender
-          fontconfig
           freetype
           glib.out
           zlib
@@ -44,15 +43,6 @@
             # Never let uv download its own interpreter. Always use the pinned one.
             UV_PYTHON_DOWNLOADS = "never";
             UV_PYTHON = "${python}/bin/python3";
-            # Fixed font so engraved labels look the same on every machine.
-            FONTCONFIG_FILE = pkgs.writeText "fonts.conf" ''
-              <?xml version="1.0"?>
-              <!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
-              <fontconfig>
-                <dir>${pkgs.dejavu_fonts}</dir>
-                <cachedir>/tmp/fontconfig-cache</cachedir>
-              </fontconfig>
-            '';
           } // pkgs.lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
             LD_LIBRARY_PATH = pkgs.lib.makeLibraryPath runtimeLibs;
           };
